@@ -1,0 +1,374 @@
+/* Coffee Background with Beans Photo */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    background-color: #1a1410;
+}
+
+.coffee-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/static/coffee-beans.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+    filter: blur(4px);
+}
+
+/* Coffee Beans Pattern */
+.coffee-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(26, 20, 16, 0.3) 0%, rgba(61, 40, 23, 0.3) 50%, rgba(26, 20, 16, 0.3) 100%);
+    z-index: 0;
+}
+
+/* Main Container */
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Section */
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: slideDown 1s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #f4e4c1;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    color: #f2dba7;
+    margin: 20px auto 0;
+    max-width: 600px;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* Coffee Cup Icon Section */
+.icon-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 40px 0;
+    animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.coffee-cup-icon {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent 70%);
+    border-radius: 50%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.coffee-cup-icon:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 40px rgba(212, 165, 116, 0.6),
+                0 0 80px rgba(160, 82, 45, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.15), transparent 70%);
+}
+
+.cup-emoji {
+    font-size: 5rem;
+    display: inline-block;
+    animation: bounce 2s infinite;
+}
+
+.sparkle {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 2.5rem;
+    animation: sparkle 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.click-text {
+    margin-top: 30px;
+    font-size: 1.2rem;
+    color: #f2dba7;
+    font-weight: 600;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    animation: fadeInModal 0.3s ease-out;
+    overflow: hidden;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #3d2817 0%, #2a1f1a 100%);
+    margin: auto;
+    padding: 30px;
+    border: 2px solid #d4a574;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-shadow: 0 0 50px rgba(212, 165, 116, 0.3),
+                0 8px 32px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.4s ease-out;
+    position: relative;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close {
+    color: #d4a574;
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #f4e4c1;
+}
+
+.modal-content h2 {
+    color: #f4e4c1;
+    margin-top: 0;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.modal-content p {
+    color: #d4a574;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Form Styles */
+textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #a0522d;
+    border-radius: 10px;
+    background-color: #1a1410;
+    color: #f4e4c1;
+    font-size: 1rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    resize: vertical;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #d4a574;
+    box-shadow: 0 0 15px rgba(212, 165, 116, 0.3);
+}
+
+textarea::placeholder {
+    color: #8b7355;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #a0522d 0%, #8b4513 100%);
+    color: #f4e4c1;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, #8b4513 0%, #654321 100%);
+    box-shadow: 0 0 20px rgba(212, 165, 116, 0.4);
+    transform: translateY(-2px);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Response Section */
+.response {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-left: 4px solid #d4a574;
+    border-radius: 5px;
+    color: #d4a574;
+    min-height: 20px;
+    max-height: 250px;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: none;
+    word-wrap: break-word;
+}
+
+.response.show {
+    display: block;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .coffee-cup-icon {
+        width: 120px;
+        height: 120px;
+    }
+
+    .cup-emoji {
+        font-size: 4rem;
+    }
+
+    .modal-content {
+        width: 90%;
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
+    .coffee-cup-icon {
+        width: 100px;
+        height: 100px;
+    }
+
+    .cup-emoji {
+        font-size: 3.5rem;
+    }
+
+    .sparkle {
+        font-size: 2rem;
+    }
+}

@@ -1,0 +1,33 @@
+# docker pull ankane/pgvector #--- (only once for installation)
+
+services:
+  db:
+    image: ankane/pgvector
+    container_name: postgres_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_pw
+      POSTGRES_DB: receipts
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - ./:/var/lib/postgresql/data
+    restart: always
+
+# docker compose -f ./data/db_config/postgres.yml up -d (to run the services)
+
+
+
+
+### --- FOR TERMINAL --- ###
+# docker run -d \
+#   --name postgres_db \
+#   -p 5432:5432 \
+#   -e POSTGRES_USER=postgres \
+#   -e POSTGRES_PASSWORD=postgres_pw \
+#   -e POSTGRES_DB=receipts \
+#   -e PGDATA=/var/lib/postgresql/data/pgdata \
+#   -v $(pwd):/var/lib/postgresql/data \
+#   --restart always \
+#   ankane/pgvector

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caffy - Dein Kaffee-Assistent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="coffee-background"></div>
+
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1 class="title">Willkommen in der Kirmse Kaffee-Welt</h1>
+            <p class="subtitle">Ich bin Caffy, dein Kaffee-KI-Assistent und helfe dir, den besten Kaffee für jede Situation zu wählen</p>
+        </div>
+
+        <!-- Coffee Cup Icon Section -->
+        <div class="icon-section">
+            <div class="coffee-cup-icon" id="coffeeIcon">
+                <span class="cup-emoji">☕</span>
+                <span class="sparkle">✨</span>
+            </div>
+            <p class="click-text">Klick mich an</p>
+        </div>
+
+        <!-- Prompt Modal -->
+        <div class="modal" id="promptModal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Hallo! Ich bin Caffy ☕✨</h2>
+                <p>Erzähl mir, welchen Kaffee du suchst oder was du über Kaffee wissen willst und ich helfe dir!</p>
+                <form id="promptForm">
+                    <textarea
+                        id="userPrompt"
+                        placeholder="z.B. Ich möchte einen milden Kaffee mit fruchtigen Noten...&#10;oder&#10;z.B. ist Kaffee gesund?"
+                        rows="5"
+                    ></textarea>
+                    <button type="submit" class="submit-btn">Los geht's! ☕</button>
+                </form>
+                <div id="response" class="response"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
